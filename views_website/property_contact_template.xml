@@ -1,0 +1,12 @@
+<odoo>
+
+    <template id="property_contact_template" name="Property Contact">
+        <t t-call="website.layout">
+            <div class="container mt-4">
+                <h2>Contact Us</h2>
+                <p>Please contact us for more details.</p>
+            </div>
+        </t>
+    </template>
+
+</odoo>

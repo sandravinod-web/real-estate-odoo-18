@@ -1,0 +1,17 @@
+<odoo>
+
+    <record id="view_crm_lead_form_real_estate" model="ir.ui.view">
+        <field name="name">crm.lead.form.real.estate</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add property field in main group -->
+            <xpath expr="//group" position="inside">
+                <field name="property_id"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

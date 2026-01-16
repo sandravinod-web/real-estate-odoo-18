@@ -1,0 +1,105 @@
+<odoo>
+    <template id="property_list_template" name="Property List">
+        <t t-call="website.layout">
+
+            <div class="container my-5">
+
+                <!-- FILTER CARD -->
+                <div class="card shadow-sm mb-5">
+                    <div class="card-body">
+                        <form method="get" class="row g-3 align-items-end">
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Location</label>
+                                <select name="location" class="form-select">
+                                    <option value="">All Locations</option>
+                                    <t t-foreach="locations" t-as="loc">
+                                        <option t-att-value="loc.id">
+                                            <t t-esc="loc.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">Min Price</label>
+                                <input type="number"
+                                       name="min_price"
+                                       class="form-control"
+                                       placeholder="₹ Min"/>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">Max Price</label>
+                                <input type="number"
+                                       name="max_price"
+                                       class="form-control"
+                                       placeholder="₹ Max"/>
+                            </div>
+
+                            <div class="col-md-2 d-grid">
+                                <button class="btn btn-dark">
+                                    Search
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TITLE -->
+                <h2 class="mb-4 fw-bold text-center">
+                    Available Properties
+                </h2>
+
+                <!-- PROPERTY CARDS -->
+                <div class="row g-4">
+
+                    <t t-foreach="properties" t-as="property">
+                        <div class="col-lg-4 col-md-6">
+
+                            <div class="card h-100 shadow-sm border-0">
+
+                                <!-- IMAGE -->
+                                <div class="position-relative overflow-hidden">
+                                    <t t-if="property.image_ids">
+                                        <img t-att-src="'/web/image/real.estate.property.image/%s/image' % property.image_ids[0].id"
+                                             class="card-img-top property-img"/>
+                                    </t>
+
+                                    <!-- PRICE BADGE -->
+                                    <span class="badge bg-success position-absolute top-0 end-0 m-3">
+                                        ₹ <t t-esc="property.price"/>
+                                    </span>
+                                </div>
+
+                                <!-- CARD BODY -->
+                                <div class="card-body d-flex flex-column">
+
+                                    <h5 class="card-title fw-semibold mb-2">
+                                        <t t-esc="property.name"/>
+                                    </h5>
+
+                                    <p class="text-muted small mb-3">
+                                        <t t-esc="property.location_id.name"/>
+                                    </p>
+
+                                    <a t-att-href="'/property/%s' % property.id"
+                                       class="btn btn-outline-primary mt-auto">
+                                        View Details
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </t>
+
+                </div>
+
+            </div>
+
+        </t>
+    </template>
+</odoo>

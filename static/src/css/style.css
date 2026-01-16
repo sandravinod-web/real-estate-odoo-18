@@ -1,0 +1,32 @@
+.card {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+img:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+.property-img {
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.property-img:hover {
+    transform: scale(1.05);
+}
+.property-main-img {
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.property-thumb {
+    width: 100%;
+    height: 90px;        /* 👈 FIXED HEIGHT */
+    object-fit: cover;  /* 👈 IMPORTANT */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.property-thumb:hover {
+    transform: scale(1.05);
+}
